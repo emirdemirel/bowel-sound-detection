@@ -1,0 +1,54 @@
+# =============================================================================
+# Bowel Sound Detection -- Configuration
+# =============================================================================
+
+# --- Data ---
+data:
+  figshare_url: "https://figshare.com/ndownloader/articles/28595741/versions/1"
+  raw_dir: "./data/raw"
+  segments_dir: "./data/segments"
+  segments_csv: "./data/segments_labels.csv"
+
+# --- Preprocessing ---
+preprocessing:
+  window_size_sec: 2.0
+  stride_sec: 1.0
+
+# --- Data splitting ---
+splitting:
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+
+# --- Model ---
+model:
+  type: "resnet"            # Options: resnet, vgg, alexnet, cnn-lstm
+  num_classes: 5            # SB, MB, CRS, HS, NONE
+
+# --- Feature extraction ---
+features:
+  type: "mfcc"              # Options: mfcc, mel, log-mel, spectrogram, original
+  sample_rate: 16000
+  n_fft: 512
+  hop_length: 256
+  n_mels: 64
+  n_mfcc: 13
+  target_length: 32000      # 2 seconds at 16 kHz
+
+# --- Training ---
+training:
+  learning_rate: 0.0001
+  batch_size: 8
+  num_epochs: 150
+  checkpoint_dir: "./checkpoints"
+  save_every_epoch: true
+
+# --- Demo / Inference ---
+demo:
+  checkpoint_path: "./checkpoints/resnet_best.pth"
+  sample_rate: 16000
+  window_size_sec: 2
+  step_size_sec: 1
+  ws_host: "0.0.0.0"
+  ws_port: 8000
+  gradio_port: 7860

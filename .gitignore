@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.cursor/
+
+# Data (downloaded at runtime)
+data/raw/
+data/segments/
+data/segments_labels.csv
+train_data.csv
+val_data.csv
+test_data.csv
+
+# Model checkpoints
+checkpoints/
+*.pth
+
+# Outputs
+results/
+*.log
+mic_predictions.txt
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
